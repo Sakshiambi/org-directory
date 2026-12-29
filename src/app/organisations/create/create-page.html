@@ -1,0 +1,118 @@
+<p class="back"><a routerLink="/">{{ 'create.back' | t }}</a></p>
+<h1>{{ 'create.heading' | t }}</h1>
+<p class="hint">{{ 'create.requiredNote' | t: { marker: ('create.requiredMarker' | t) } }}</p>
+
+<!-- Error summary: the submit button is never the only sign something is wrong (FR3). -->
+@if (summary().length > 0) {
+  <div class="summary" role="alert" tabindex="-1" #summaryBox>
+    <h2 class="summary__title">{{ 'create.summaryTitle' | t: { count: summary().length } }}</h2>
+    <ul class="summary__list">
+      @for (item of summary(); track item.field) {
+        <li>
+          <button type="button" class="button button--link" (click)="focusField(item.id)">{{ item.message }}</button>
+        </li>
+      }
+    </ul>
+  </div>
+}
+
+@if (serverError()) {
+  <div class="notice notice--danger form-notice" role="alert">
+    <p class="notice__body">{{ 'create.serverError' | t }}</p>
+  </div>
+}
+
+<form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="field">
+    <label class="label" [for]="ids.name">
+      {{ 'create.fields.name' | t }} <span class="required" aria-hidden="true">{{ 'create.requiredMarker' | t }}</span>
+    </label>
+    <span class="hint" [id]="ids.name + '-hint'">{{ 'create.fields.nameHint' | t }}</span>
+    <input
+      class="input"
+      type="text"
+      autocomplete="organization"
+      dir="auto"
+      formControlName="name"
+      [id]="ids.name"
+      aria-required="true"
+      [attr.aria-invalid]="errors().name ? true : null"
+      [attr.aria-describedby]="describedBy('name', true)"
+    />
+    @if (errors().name; as message) {
+      <p class="field-error" [id]="ids.name + '-error'">{{ message }}</p>
+    }
+    @if (!store.isComplete()) {
+      <p class="hint">{{ 'create.duplicateNotLoaded' | t }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label class="label" [for]="ids.status">
+      {{ 'create.fields.status' | t }} <span class="required" aria-hidden="true">{{ 'create.requiredMarker' | t }}</span>
+    </label>
+    <select
+      class="input"
+      formControlName="status"
+      [id]="ids.status"
+      aria-required="true"
+      [attr.aria-invalid]="errors().status ? true : null"
+      [attr.aria-describedby]="describedBy('status', false)"
+    >
+      <option [ngValue]="null" disabled>{{ 'create.fields.statusPlaceholder' | t }}</option>
+      @for (status of statuses; track status) {
+        <option [ngValue]="status">{{ 'status.' + status | t }}</option>
+      }
+    </select>
+    @if (errors().status; as message) {
+      <p class="field-error" [id]="ids.status + '-error'">{{ message }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label class="label" [for]="ids.ownerEmail">
+      {{ 'create.fields.ownerEmail' | t }} <span class="required" aria-hidden="true">{{ 'create.requiredMarker' | t }}</span>
+    </label>
+    <input
+      class="input"
+      type="email"
+      autocomplete="email"
+      dir="ltr"
+      formControlName="ownerEmail"
+      [id]="ids.ownerEmail"
+      aria-required="true"
+      [attr.aria-invalid]="errors().ownerEmail ? true : null"
+      [attr.aria-describedby]="describedBy('ownerEmail', false)"
+    />
+    @if (errors().ownerEmail; as message) {
+      <p class="field-error" [id]="ids.ownerEmail + '-error'">{{ message }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label class="label" [for]="ids.memberCount">{{ 'create.fields.memberCount' | t }}</label>
+    <span class="hint" [id]="ids.memberCount + '-hint'">{{ 'create.fields.memberCountHint' | t }}</span>
+    <input
+      class="input input--narrow"
+      type="number"
+      inputmode="numeric"
+      min="0"
+      step="1"
+      formControlName="memberCount"
+      [id]="ids.memberCount"
+      [attr.aria-invalid]="errors().memberCount ? true : null"
+      [attr.aria-describedby]="describedBy('memberCount', true)"
+    />
+    @if (errors().memberCount; as message) {
+      <p class="field-error" [id]="ids.memberCount + '-error'">{{ message }}</p>
+    }
+  </div>
+
+  <div class="actions">
+    <!-- Not disabled when invalid: a disabled button explains nothing. Clicking it shows the summary. -->
+    <button type="submit" class="button" [attr.aria-busy]="saving() ? true : null">
+      {{ (saving() ? 'create.submitting' : 'create.submit') | t }}
+    </button>
+    <a routerLink="/" class="button button--secondary">{{ 'create.cancel' | t }}</a>
+  </div>
+</form>

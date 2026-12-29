@@ -95,7 +95,7 @@
   "create": {
     "heading": "Add organisation",
     "back": "Back to organisations",
-    "requiredNote": "Fields marked * are required.",
+    "requiredNote": "Fields marked {marker} are required.",
     "fields": {
       "name": "Organisation name",
       "nameHint": "3 to 80 characters. Must be unique.",
@@ -105,7 +105,7 @@
       "memberCount": "Member count",
       "memberCountHint": "Optional. 0 or more."
     },
-    "required": "required",
+    "requiredMarker": "*",
     "submit": "Save organisation",
     "submitting": "Saving…",
     "cancel": "Cancel",
