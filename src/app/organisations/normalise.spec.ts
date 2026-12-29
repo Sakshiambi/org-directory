@@ -40,6 +40,13 @@ describe('normaliseOrganisations', () => {
     expect(new Set(rows.map((r) => r.key)).size).toBe(rows.length);
   });
 
+  it('flags names that repeat case-insensitively, like the create form would refuse', () => {
+    const [a, b, c] = normaliseOrganisations([{ name: 'Acme' }, { name: ' ACME ' }, { name: 'Acme Ltd' }]);
+    expect(a!.issues).toContain('duplicateName');
+    expect(b!.issues).toContain('duplicateName');
+    expect(c!.issues).not.toContain('duplicateName');
+  });
+
   it('treats empty and null names as missing', () => {
     expect(byIndex(1).name).toBeNull();
     expect(byIndex(2).name).toBeNull();

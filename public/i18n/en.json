@@ -59,6 +59,7 @@
     "invalidId": "The record has no valid ID.",
     "duplicateId": "Another record has the same ID.",
     "missingName": "Name is empty.",
+    "duplicateName": "Another record has the same name (ignoring case).",
     "unknownStatus": "Status is missing or not recognised.",
     "invalidMemberCount": "Member count is not a valid number.",
     "missingOwner": "No owner email.",

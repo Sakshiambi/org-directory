@@ -19,9 +19,11 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withHashLocation(), withComponentInputBinding()),
     provideHttpClient(withInterceptors([mockApiInterceptor])),
     provideAppInitializer(async () => {
+      // inject() must run before the first await: the injection context ends there.
       const translations = inject(TranslationService);
+      const title = inject(Title);
       await translations.load('en');
-      inject(Title).setTitle(translations.t('app.title'));
+      title.setTitle(translations.t('app.title'));
     }),
   ],
 };

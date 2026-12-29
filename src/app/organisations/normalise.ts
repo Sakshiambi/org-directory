@@ -11,11 +11,10 @@ import { DataIssue, KNOWN_STATUSES, KnownStatus, Organisation, OrganisationStatu
  *   `unknown`, and the record gets a `DataIssue` so the UI can flag it.
  */
 export function normaliseOrganisations(raw: readonly unknown[]): Organisation[] {
-  const idCounts = new Map<number, number>();
   const records = raw.map((item) => normaliseRecord(item));
-  for (const record of records) {
-    if (record.id !== null) idCounts.set(record.id, (idCounts.get(record.id) ?? 0) + 1);
-  }
+  const idCounts = countBy(records, (r) => r.id);
+  // Same rule the create form enforces, so ops can see where existing data breaks it.
+  const nameCounts = countBy(records, (r) => (r.name === null ? null : uniquenessKey(r.name)));
 
   const seen = new Map<string, number>();
   return records.map((record) => {
@@ -23,13 +22,20 @@ export function normaliseOrganisations(raw: readonly unknown[]): Organisation[] 
     const occurrence = seen.get(idPart) ?? 0;
     seen.set(idPart, occurrence + 1);
 
-    const isDuplicate = record.id !== null && (idCounts.get(record.id) ?? 0) > 1;
-    return {
-      ...record,
-      key: `${idPart}#${occurrence}`,
-      issues: isDuplicate ? [...record.issues, 'duplicateId'] : record.issues,
-    };
+    const issues: DataIssue[] = [...record.issues];
+    if (record.id !== null && (idCounts.get(record.id) ?? 0) > 1) issues.push('duplicateId');
+    if (record.name !== null && (nameCounts.get(uniquenessKey(record.name)) ?? 0) > 1) issues.push('duplicateName');
+    return { ...record, key: `${idPart}#${occurrence}`, issues };
   });
+}
+
+function countBy<T, K>(items: readonly T[], keyOf: (item: T) => K | null): Map<K, number> {
+  const counts = new Map<K, number>();
+  for (const item of items) {
+    const key = keyOf(item);
+    if (key !== null) counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return counts;
 }
 
 type Draft = Omit<Organisation, 'key'>;

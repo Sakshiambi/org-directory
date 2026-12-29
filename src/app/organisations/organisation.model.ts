@@ -11,6 +11,7 @@ export type DataIssue =
   | 'invalidId'
   | 'duplicateId'
   | 'missingName'
+  | 'duplicateName'
   | 'unknownStatus'
   | 'invalidMemberCount'
   | 'missingOwner'
