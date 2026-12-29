@@ -6,7 +6,11 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:ci": "ng test --watch=false",
+    "check:hardcoded": "node scripts/check-hardcoded.mjs",
+    "generate:fixture": "node scripts/generate-fixture.mjs",
+    "verify": "npm run check:hardcoded && npm run test:ci && npm run build"
   },
   "private": true,
   "packageManager": "npm@11.21.3",
