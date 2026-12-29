@@ -152,7 +152,7 @@ a {
 }
 
 .notice__body {
-  flex: 1 1 20rem;
+  flex: 1 1 var(--field-min);
   margin: 0;
 }
 

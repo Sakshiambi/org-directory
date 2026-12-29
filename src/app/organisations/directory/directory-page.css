@@ -1,0 +1,91 @@
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-5);
+}
+
+h1 {
+  font-size: var(--font-size-xl);
+}
+
+.stack-item {
+  margin-block-end: var(--space-4);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.filters__field--grow {
+  flex: 1 1 var(--field-min);
+}
+
+.filters__clear {
+  align-self: flex-end;
+}
+
+.notice__title {
+  display: block;
+}
+
+.hint-inline {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.result-count {
+  margin-block: 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* The three states share a layout but differ in border, colour and wording. */
+.state {
+  padding: var(--space-6) var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.state__title {
+  margin-block-end: var(--space-2);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.state--error {
+  border-color: var(--color-danger);
+  border-inline-start-width: var(--border-width-thick);
+  background: var(--color-danger-surface);
+}
+
+.state--empty {
+  border-style: dashed;
+  text-align: center;
+}
+
+.skeleton {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+}
+
+.skeleton__row {
+  block-size: var(--skeleton-line-height);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+}
+
+.skeleton__row:nth-child(even) {
+  inline-size: 80%;
+}

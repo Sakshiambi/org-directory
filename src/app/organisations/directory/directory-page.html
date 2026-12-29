@@ -1,0 +1,119 @@
+<div class="page-header">
+  <h1>{{ 'directory.heading' | t }}</h1>
+  <a routerLink="/new" class="button">{{ 'directory.addButton' | t }}</a>
+</div>
+
+@if (store.lastCreated(); as created) {
+  <div class="notice notice--success stack-item" role="status">
+    <p class="notice__body">
+      {{ 'directory.created' | t: { name: created.name ?? ('table.unnamed' | t) } }}
+    </p>
+    <button type="button" class="button button--link" (click)="store.clearLastCreated()">
+      {{ 'directory.dismiss' | t }}
+    </button>
+  </div>
+}
+
+<form class="filters stack-item" role="search" [attr.aria-label]="'directory.filtersLabel' | t" (submit)="$event.preventDefault()">
+  <div class="filters__field filters__field--grow">
+    <label class="label" for="search">{{ 'directory.search.label' | t }}</label>
+    <span class="hint" id="search-hint">{{ 'directory.search.hint' | t }}</span>
+    <input id="search" class="input" type="search" autocomplete="off" aria-describedby="search-hint" [formControl]="searchControl" />
+  </div>
+  <div class="filters__field">
+    <label class="label" for="status-filter">{{ 'directory.statusFilter.label' | t }}</label>
+    <select id="status-filter" class="input" (change)="onStatusChange($event)">
+      <option value="" [selected]="query().status === null">{{ 'directory.statusFilter.all' | t }}</option>
+      @for (option of statusOptions; track option) {
+        <option [value]="option" [selected]="query().status === option">{{ 'status.' + option | t }}</option>
+      }
+    </select>
+  </div>
+  @if (filtersActive()) {
+    <button type="button" class="button button--secondary filters__clear" (click)="clearFilters()">
+      {{ 'directory.clearFilters' | t }}
+    </button>
+  }
+</form>
+
+@switch (view()) {
+  @case ('loading') {
+    <section class="state state--loading" role="status" aria-busy="true">
+      <p class="state__title">{{ 'load.loading' | t }}</p>
+      <!-- Static placeholder rows (no animation, per the brief). -->
+      <div class="skeleton" aria-hidden="true">
+        @for (row of [1, 2, 3, 4, 5, 6]; track row) {
+          <div class="skeleton__row"></div>
+        }
+      </div>
+    </section>
+  }
+
+  @case ('error') {
+    <section class="state state--error" role="alert">
+      <h2 class="state__title">{{ 'load.errorTitle' | t }}</h2>
+      <p>{{ 'load.errorBody' | t }}</p>
+      <button type="button" class="button" (click)="retry()">{{ 'load.retry' | t }}</button>
+    </section>
+  }
+
+  @case ('empty') {
+    <section class="state state--empty">
+      <h2 class="state__title">{{ 'empty.noneTitle' | t }}</h2>
+      <p>{{ 'empty.noneBody' | t }}</p>
+      <a routerLink="/new" class="button">{{ 'directory.addButton' | t }}</a>
+    </section>
+  }
+
+  @default {
+    @switch (store.status()) {
+      @case ('partial') {
+        <div class="notice notice--info stack-item">
+          <p class="notice__body">
+            {{ 'load.progress' | t: { loaded: store.loadedCount(), total: store.totalCount() ?? store.loadedCount() } }}
+            @if (secondsUntilNextBatch(); as seconds) {
+              {{ 'load.waiting' | t: { count: seconds } }}
+            } @else {
+              {{ 'load.fetching' | t }}
+            }
+            <br />
+            <span class="hint-inline">{{ 'load.partialNote' | t }}</span>
+          </p>
+        </div>
+      }
+      @case ('partialError') {
+        <div class="notice notice--warning stack-item" role="alert">
+          <p class="notice__body">
+            <strong class="notice__title">{{ 'load.partialErrorTitle' | t }}</strong>
+            {{ 'load.partialErrorBody' | t: { count: missingCount() } }}
+          </p>
+          <button type="button" class="button button--secondary" (click)="retry()">
+            {{ 'load.retryRemaining' | t }}
+          </button>
+        </div>
+      }
+    }
+
+    <p class="result-count" aria-live="polite">
+      {{ 'directory.resultCount' | t: { count: rows().length } }}
+      @if (store.status() === 'complete') {
+        <span class="hint-inline">{{ 'load.complete' | t: { total: store.loadedCount() } }}</span>
+      }
+    </p>
+
+    @if (rows().length > 0) {
+      <app-organisation-table [rows]="rows()" [sort]="query().sort" [dir]="query().dir" (sortChange)="onSortChange($event)" />
+    } @else {
+      <section class="state state--empty">
+        <h2 class="state__title">{{ 'empty.noMatchesTitle' | t }}</h2>
+        <p>{{ 'empty.noMatchesBody' | t }}</p>
+        @if (!store.isComplete()) {
+          <p class="hint-inline">{{ 'empty.noMatchesPartial' | t }}</p>
+        }
+        <button type="button" class="button button--secondary" (click)="clearFilters()">
+          {{ 'directory.clearFilters' | t }}
+        </button>
+      </section>
+    }
+  }
+}

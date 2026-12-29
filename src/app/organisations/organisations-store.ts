@@ -53,8 +53,12 @@ export class OrganisationsStore {
   private running = false;
   private destroyed = false;
 
+  private readonly _lastCreated = signal<Organisation | null>(null);
+
   readonly status = this._status.asReadonly();
   readonly waitingUntil = this._waitingUntil.asReadonly();
+  /** The organisation just added via the form, so the list can confirm it. */
+  readonly lastCreated = this._lastCreated.asReadonly();
 
   readonly organisations = computed<Organisation[]>(() =>
     normaliseOrganisations([...this.rawRecords(), ...this.createdRecords()]),
@@ -85,12 +89,19 @@ export class OrganisationsStore {
     return this.takenNames().has(uniquenessKey(name));
   }
 
+  /** Throws the HttpErrorResponse on failure (409 = duplicate name) so the form can show it. */
   async create(input: NewOrganisation): Promise<Organisation> {
     const record = await firstValueFrom(this.api.create(input));
     this.createdRecords.update((list) => [...list, record]);
     this.totalFromApi.update((total) => (total === null ? null : total + 1));
-    const key = idOf(record);
-    return this.organisations().find((o) => o.id === key) ?? this.organisations().at(-1)!;
+    const id = idOf(record);
+    const created = this.organisations().find((o) => o.id === id) ?? this.organisations().at(-1)!;
+    this._lastCreated.set(created);
+    return created;
+  }
+
+  clearLastCreated(): void {
+    this._lastCreated.set(null);
   }
 
   private async loadRemainingPages(): Promise<void> {

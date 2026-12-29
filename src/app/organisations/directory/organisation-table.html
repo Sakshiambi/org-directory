@@ -1,0 +1,89 @@
+<div class="table-scroll" role="region" [attr.aria-label]="'table.regionLabel' | t" tabindex="0">
+  <table class="table">
+    <caption class="visually-hidden">{{ caption() }}</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-name" [attr.aria-sort]="ariaSort('name')">
+          <ng-container
+            [ngTemplateOutlet]="sortButton"
+            [ngTemplateOutletContext]="{ field: 'name', label: 'table.columns.name' | t }"
+          />
+        </th>
+        <th scope="col">{{ 'table.columns.status' | t }}</th>
+        <th scope="col" class="num">{{ 'table.columns.members' | t }}</th>
+        <th scope="col">{{ 'table.columns.owner' | t }}</th>
+        <th scope="col" [attr.aria-sort]="ariaSort('createdAt')">
+          <ng-container
+            [ngTemplateOutlet]="sortButton"
+            [ngTemplateOutletContext]="{ field: 'createdAt', label: 'table.columns.created' | t }"
+          />
+        </th>
+        <th scope="col">{{ 'table.columns.issues' | t }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (org of rows(); track org.key) {
+        <tr [class.row--flagged]="org.issues.length > 0">
+          <th scope="row" class="col-name">
+            @if (org.name !== null) {
+              <!-- dir="auto": Arabic/Hebrew names render right-to-left without breaking the LTR table. -->
+              <span class="name" dir="auto">{{ org.name }}</span>
+            } @else {
+              <span class="name muted">{{ 'table.unnamed' | t }}</span>
+            }
+            <span class="row-id">
+              {{ org.id === null ? ('table.noId' | t) : ('table.id' | t: { id: org.id }) }}
+            </span>
+          </th>
+          <td>
+            <app-status-badge [status]="org.status" [raw]="org.rawStatus" />
+          </td>
+          <td class="num">
+            @if (org.memberCount !== null) {
+              {{ org.memberCount | number }}
+            } @else {
+              <span class="muted">{{ 'table.notRecorded' | t }}</span>
+            }
+          </td>
+          <td class="col-owner">
+            @if (org.ownerEmail !== null) {
+              <span dir="ltr" [class.invalid]="org.issues.includes('invalidOwnerEmail')">{{ org.ownerEmail }}</span>
+            } @else {
+              <span class="muted">{{ 'table.noOwner' | t }}</span>
+            }
+          </td>
+          <td class="nowrap">
+            @if (org.createdAt !== null) {
+              <time [attr.datetime]="org.createdAt | date: 'yyyy-MM-dd'">{{ org.createdAt | date: 'mediumDate' }}</time>
+            } @else {
+              <span class="muted">{{ 'table.noValidDate' | t }}</span>
+            }
+          </td>
+          <td>
+            @if (org.issues.length > 0) {
+              <details class="issues">
+                <summary>{{ 'issues.summary' | t: { count: org.issues.length } }}</summary>
+                <ul class="issues__list">
+                  @for (issue of org.issues; track issue) {
+                    <li>{{ 'issues.' + issue | t }}</li>
+                  }
+                </ul>
+              </details>
+            } @else {
+              <span class="clean">{{ 'table.clean' | t }}</span>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<ng-template #sortButton let-field="field" let-label="label">
+  <button type="button" class="sort-button" (click)="sortChange.emit(field)">
+    {{ label }}
+    <svg class="sort-icon" [class.sort-icon--active]="sort() === field" [class.sort-icon--desc]="sort() === field && dir() === 'desc'" viewBox="0 0 10 10" aria-hidden="true" focusable="false">
+      <path d="M5 2 L9 8 L1 8 Z" />
+    </svg>
+  </button>
+</ng-template>

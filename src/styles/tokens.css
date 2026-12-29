@@ -68,8 +68,10 @@
 
   /* Layout */
   --layout-max-width: 80rem;
+  --column-min: 12rem;
   --column-name-max: 24rem;
   --column-owner-max: 16rem;
   --form-max-width: 36rem;
+  --field-min: 20rem;
   --skeleton-line-height: 1rem;
 }
