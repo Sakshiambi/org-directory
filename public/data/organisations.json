@@ -1,0 +1,1342 @@
+[
+  {
+    "id": 1,
+    "name": "Northwind Traders",
+    "status": "active",
+    "memberCount": 42,
+    "owner": {
+      "email": "ops@northwind.example"
+    },
+    "createdAt": "2024-03-11T09:12:00Z"
+  },
+  {
+    "id": 2,
+    "name": "",
+    "status": "ACTIVE",
+    "memberCount": "12",
+    "owner": {
+      "email": "a@b.example"
+    },
+    "createdAt": 1710150720000
+  },
+  {
+    "id": 3,
+    "name": null,
+    "status": "Active",
+    "memberCount": -1,
+    "createdAt": "2024-01-02T00:00:00Z"
+  },
+  {
+    "id": 42,
+    "name": "Globex Corporation",
+    "status": "suspended",
+    "memberCount": 7,
+    "owner": {
+      "email": "hq@globex.example"
+    },
+    "createdAt": "2023-11-30T14:45:10Z"
+  },
+  {
+    "id": 42,
+    "name": "Globex Corporation Ltd",
+    "status": "actve",
+    "memberCount": 7,
+    "owner": {
+      "email": "hq@globex.example"
+    },
+    "createdAt": "2023-11-30T14:45:10Z"
+  },
+  {
+    "id": 6,
+    "name": "شركة الأمل 🚀",
+    "status": "active",
+    "memberCount": 3,
+    "owner": {
+      "email": "info@amal.example"
+    },
+    "createdAt": "2025-06-01T08:00:00Z"
+  },
+  {
+    "id": 7,
+    "name": "The Very Long Organisation Name That Somebody Actually Typed Into The Field Because Nobody Validated It And It Keeps Going Well Past Any Reasonable Column Width And Still Has Not Stopped",
+    "status": "inactive",
+    "memberCount": 0,
+    "owner": {
+      "email": "long@example.com"
+    },
+    "createdAt": "2024-07-19T16:20:00Z"
+  },
+  {
+    "id": 8,
+    "name": "Initech",
+    "status": null,
+    "memberCount": null,
+    "owner": {
+      "email": "not-an-email"
+    },
+    "createdAt": "not a date"
+  },
+  {
+    "id": 100,
+    "name": "Pied Piper Data Ltd",
+    "status": "suspended",
+    "memberCount": null,
+    "owner": {
+      "email": "hq@piedpiperdat.example.com"
+    },
+    "createdAt": "2023-11-30T07:34:38Z"
+  },
+  {
+    "id": 101,
+    "name": "Kokusai Denki 株式会社 9",
+    "status": "active",
+    "memberCount": "5",
+    "owner": {
+      "email": "info@kokusaidenki.example.org"
+    },
+    "createdAt": 1612195597977
+  },
+  {
+    "id": 102,
+    "name": "",
+    "status": "active",
+    "memberCount": null,
+    "owner": {
+      "email": "hq@org.example.org"
+    },
+    "createdAt": "2021-11-14T08:52:43Z"
+  },
+  {
+    "id": 103,
+    "name": "",
+    "status": "active",
+    "memberCount": 470,
+    "owner": {
+      "email": "ops@org.example.com"
+    },
+    "createdAt": "2022-10-16T07:50:41Z"
+  },
+  {
+    "id": 104,
+    "name": "",
+    "status": "active",
+    "memberCount": "436",
+    "owner": {
+      "email": "ops@org.example.org"
+    },
+    "createdAt": "2024-01-11T04:41:21Z"
+  },
+  {
+    "id": 105,
+    "name": "مؤسسة النور International Holdings and Subsidiary Operating Companies of the Greater Metropolitan Region Group Number 13",
+    "status": "active",
+    "memberCount": 13,
+    "createdAt": "2025-01-17T01:06:23Z"
+  },
+  {
+    "id": 106,
+    "name": "Virtucon 14",
+    "status": "Active",
+    "memberCount": 97,
+    "owner": {
+      "email": "hq@virtucon14.example.org"
+    },
+    "createdAt": 1554096023482
+  },
+  {
+    "id": 107,
+    "name": "Vandelay Industries 15",
+    "status": " active ",
+    "memberCount": "n/a",
+    "owner": {
+      "email": "info@vandelayindu.example"
+    },
+    "createdAt": "2023-12-23T22:27:21Z"
+  },
+  {
+    "id": 108,
+    "name": "Soylent Foods 16",
+    "status": "suspnded",
+    "memberCount": 198,
+    "owner": {
+      "email": "info@soylentfoods.example.com"
+    },
+    "createdAt": "2021-08-03T02:42:52Z"
+  },
+  {
+    "id": 109,
+    "name": "Prestige Worldwide 17",
+    "status": "actve",
+    "memberCount": 45,
+    "owner": {
+      "email": "ops@prestigeworl.example.org"
+    },
+    "createdAt": "2025-05-26T03:30:20Z"
+  },
+  {
+    "id": 110,
+    "name": "Müller & Söhne GmbH 18",
+    "status": "inactive",
+    "memberCount": 373,
+    "owner": {
+      "email": "ops@mullersohneg.example.org"
+    },
+    "createdAt": "2022-09-14T00:16:11Z"
+  },
+  {
+    "id": 111,
+    "name": "Café Zürich ☕",
+    "status": "inactive",
+    "memberCount": 184,
+    "owner": {
+      "email": "info@cafezurich.example.org"
+    },
+    "createdAt": "2019-08-20T07:55:20Z"
+  },
+  {
+    "id": 112,
+    "name": "Müller & Söhne GmbH 20",
+    "status": "actve",
+    "memberCount": 62,
+    "owner": {
+      "email": "owner@mullersohneg.example.com"
+    },
+    "createdAt": "2025-12-06T03:16:26Z"
+  },
+  {
+    "id": 113,
+    "name": null,
+    "status": "active",
+    "memberCount": 301,
+    "owner": {
+      "email": "owner@org.example"
+    },
+    "createdAt": "2023-03-27T01:03:55Z"
+  },
+  {
+    "id": 114,
+    "name": "Café Zürich ☕ 22",
+    "status": null,
+    "memberCount": 104,
+    "owner": {
+      "email": "hq@cafezurich22.example.com"
+    },
+    "createdAt": "2020-04-25T14:24:55Z"
+  },
+  {
+    "id": 115,
+    "name": "VIRTUCON",
+    "status": "suspnded",
+    "memberCount": 151,
+    "owner": {
+      "email": "owner@virtucon.example"
+    },
+    "createdAt": 1565590251488
+  },
+  {
+    "id": 116,
+    "name": "Bluth Property 24",
+    "status": null,
+    "memberCount": 454,
+    "owner": {
+      "email": "ops@bluthpropert.example"
+    },
+    "createdAt": "2023-10-13T01:52:27Z"
+  },
+  {
+    "id": 117,
+    "name": "  Monarch Solutions  ",
+    "status": "actve",
+    "memberCount": -1,
+    "owner": {
+      "email": "admin@monarchsolut.example"
+    },
+    "createdAt": "2019-06-02T10:20:32Z"
+  },
+  {
+    "id": 118,
+    "name": "Vandelay Industries",
+    "status": "active",
+    "memberCount": 350,
+    "owner": {
+      "email": "info@vandelayindu.example.org"
+    },
+    "createdAt": "2021-06-17T11:09:47Z"
+  },
+  {
+    "id": 119,
+    "name": "Prestige Worldwide 27",
+    "status": "ACTIVE",
+    "memberCount": null,
+    "owner": {
+      "email": "ops@"
+    },
+    "createdAt": "2021-05-25T15:05:54Z"
+  },
+  {
+    "id": 120,
+    "name": "Stark Fabrication",
+    "status": "Inactive",
+    "memberCount": 440,
+    "owner": {
+      "email": "hq@starkfabrica.example"
+    },
+    "createdAt": 1692852351817
+  },
+  {
+    "id": 121,
+    "name": "Aperture Labs 29",
+    "status": "Active",
+    "memberCount": null,
+    "owner": {
+      "email": "admin@aperturelabs.example"
+    },
+    "createdAt": "2024-07-06T16:33:52Z"
+  },
+  {
+    "id": 122,
+    "name": "Monarch Solutions",
+    "status": "ACTIVE",
+    "memberCount": 104,
+    "owner": {
+      "email": "owner@monarchsolut.example.org"
+    },
+    "createdAt": "2025-08-01T08:52:37Z"
+  },
+  {
+    "id": 123,
+    "name": "",
+    "status": "active",
+    "memberCount": null,
+    "owner": {
+      "email": "info@org.example.org"
+    },
+    "createdAt": "2025-08-23T06:00:30Z"
+  },
+  {
+    "id": 124,
+    "name": "Müller & Söhne GmbH 32",
+    "status": "actve",
+    "memberCount": 355,
+    "owner": {
+      "email": "owner@mullersohneg.example.org"
+    },
+    "createdAt": "2024-07-13T09:10:51Z"
+  },
+  {
+    "id": 125,
+    "name": "Black Mesa Research",
+    "status": "Inactive",
+    "memberCount": 340,
+    "owner": {
+      "email": "ops@blackmesares.example"
+    },
+    "createdAt": "2021-09-08T20:00:38Z"
+  },
+  {
+    "id": 126,
+    "name": "Kokusai Denki 株式会社 34",
+    "status": "inactive",
+    "memberCount": 145,
+    "owner": {
+      "email": "info@kokusaidenki.example.org"
+    },
+    "createdAt": "2025-06-15T12:13:10Z"
+  },
+  {
+    "id": 127,
+    "name": "Café Zürich ☕ 35",
+    "status": " active ",
+    "memberCount": 490,
+    "owner": {
+      "email": "ops@cafezurich35.example"
+    },
+    "createdAt": 1741510042156
+  },
+  {
+    "id": 128,
+    "name": "Société Générale des Eaux 36",
+    "status": "",
+    "memberCount": 281,
+    "owner": {
+      "email": "ops@"
+    },
+    "createdAt": "2023-09-11T10:55:13Z"
+  },
+  {
+    "id": 129,
+    "name": "Monarch Solutions",
+    "status": "active",
+    "memberCount": 101,
+    "owner": {
+      "email": "  OPS@MONARCHSOLUT.EXAMPLE "
+    },
+    "createdAt": "2023-07-18T19:27:25Z"
+  },
+  {
+    "id": 130,
+    "name": "CAFÉ ZÜRICH ☕",
+    "status": "active",
+    "memberCount": 100,
+    "createdAt": "2023-12-25T08:43:07Z"
+  },
+  {
+    "id": 131,
+    "name": "Blue Sun Retail",
+    "status": "",
+    "memberCount": 274,
+    "owner": {
+      "email": "admin@bluesunretai.example.org"
+    },
+    "createdAt": null
+  },
+  {
+    "id": 132,
+    "name": "Cyberdyne Robotics 40",
+    "status": " active ",
+    "memberCount": 269,
+    "owner": {
+      "email": "not-an-email"
+    },
+    "createdAt": 1692931355646
+  },
+  {
+    "id": 133,
+    "name": "Kokusai Denki 株式会社 41",
+    "status": "active",
+    "memberCount": 243,
+    "owner": {
+      "email": "info@kokusaidenki.example.com"
+    },
+    "createdAt": "2021-12-30T15:13:53Z"
+  },
+  {
+    "id": 134,
+    "name": "Virtucon",
+    "status": "Inactive",
+    "memberCount": 168,
+    "owner": {
+      "email": "admin@virtucon.example.com"
+    },
+    "createdAt": "2020-01-02T05:57:37Z"
+  },
+  {
+    "id": 135,
+    "name": "Wonka Confectionery 43",
+    "status": null,
+    "memberCount": 454,
+    "owner": {
+      "email": "ops@"
+    },
+    "createdAt": 1620520912161
+  },
+  {
+    "id": 136,
+    "name": "Oscorp Biotech",
+    "status": "suspnded",
+    "memberCount": 218,
+    "owner": {
+      "email": "ops@oscorpbiotec.example"
+    },
+    "createdAt": "2023-11-18T04:05:51Z"
+  },
+  {
+    "id": 137,
+    "name": "Hooli Cloud",
+    "status": "SUSPENDED",
+    "memberCount": 41,
+    "owner": {
+      "email": "ops@hoolicloud.example.org"
+    },
+    "createdAt": "2025-02-01T02:11:55Z"
+  },
+  {
+    "id": 108,
+    "name": "Wonka Confectionery",
+    "status": "inactive",
+    "memberCount": null,
+    "owner": {
+      "email": "owner@wonkaconfect.example.org"
+    },
+    "createdAt": "2024-01-25T11:21:17Z"
+  },
+  {
+    "id": 138,
+    "name": null,
+    "status": "active",
+    "memberCount": "200",
+    "owner": {
+      "email": "info@org.example"
+    },
+    "createdAt": "2019-06-27T13:03:26Z"
+  },
+  {
+    "id": 139,
+    "name": "Hooli Cloud International Holdings and Subsidiary Operating Companies of the Greater Metropolitan Region Group Number 48",
+    "status": "SUSPENDED",
+    "memberCount": 38,
+    "owner": {
+      "email": "info@hoolicloudin.example.com"
+    },
+    "createdAt": "2024-03-25T06:56:43Z"
+  },
+  {
+    "id": 140,
+    "name": "SÃO PAULO TÊXTIL",
+    "status": "inactive",
+    "memberCount": "49",
+    "owner": {
+      "email": "hq@saopaulotext.example"
+    },
+    "createdAt": "2021-06-12T22:07:50Z"
+  },
+  {
+    "id": 141,
+    "name": "",
+    "status": "active",
+    "memberCount": 294,
+    "owner": {
+      "email": "owner@org.example.org"
+    },
+    "createdAt": "2024-12-23T15:15:01Z"
+  },
+  {
+    "id": 142,
+    "name": "Kokusai Denki 株式会社",
+    "status": "Active",
+    "memberCount": 287,
+    "owner": {
+      "email": "info@kokusaidenki.example.com"
+    },
+    "createdAt": "2023-12-29T05:44:50Z"
+  },
+  {
+    "id": 143,
+    "name": "Gringotts Finance 52",
+    "status": "ACTIVE",
+    "memberCount": "403",
+    "owner": {
+      "email": "hq@gringottsfin.example"
+    },
+    "createdAt": "2020-03-19T13:27:39Z"
+  },
+  {
+    "id": 144,
+    "name": "Cyberdyne Robotics",
+    "status": "inactive",
+    "memberCount": 86,
+    "createdAt": "2025-03-01T07:03:48Z"
+  },
+  {
+    "id": 145,
+    "name": "Soylent Foods",
+    "status": "ACTIVE",
+    "memberCount": 135,
+    "owner": {
+      "email": "not-an-email"
+    },
+    "createdAt": "2024-12-26T13:25:52Z"
+  },
+  {
+    "id": 146,
+    "name": "Prestige Worldwide",
+    "status": "SUSPENDED",
+    "memberCount": "494",
+    "owner": {
+      "email": "owner@prestigeworl.example"
+    },
+    "createdAt": "2024-10-04T01:02:12Z"
+  },
+  {
+    "id": 147,
+    "name": "Tyrell Systems",
+    "status": "suspnded",
+    "memberCount": "174",
+    "owner": {
+      "email": "admin@tyrellsystem.example.com"
+    },
+    "createdAt": "2024-12-12T02:40:49Z"
+  },
+  {
+    "id": 148,
+    "name": "Wayne Foundation",
+    "status": "",
+    "memberCount": "n/a",
+    "owner": {
+      "email": "ops@waynefoundat.example"
+    },
+    "createdAt": "2020-03-11T09:13:39Z"
+  },
+  {
+    "id": 149,
+    "name": "Dunder Paper",
+    "status": "active",
+    "memberCount": 169,
+    "owner": {
+      "email": "admin@dunderpaper.example.org"
+    },
+    "createdAt": "2022-02-02T13:08:13Z"
+  },
+  {
+    "id": 150,
+    "name": "   ",
+    "status": "active",
+    "memberCount": 238,
+    "owner": {
+      "email": "ops@org.example.org"
+    },
+    "createdAt": "2025-04-07T01:38:10Z"
+  },
+  {
+    "id": 151,
+    "name": "Hooli Cloud",
+    "status": " active ",
+    "memberCount": 391,
+    "owner": {
+      "email": "admin@hoolicloud.example.org"
+    },
+    "createdAt": 1718920619697
+  },
+  {
+    "id": 152,
+    "name": "Vandelay Industries",
+    "status": "suspnded",
+    "memberCount": 98,
+    "owner": {
+      "email": "info@vandelayindu.example.org"
+    },
+    "createdAt": null
+  },
+  {
+    "id": 153,
+    "name": "Kokusai Denki 株式会社 62",
+    "status": "active",
+    "memberCount": 108,
+    "owner": {
+      "email": "owner@kokusaidenki.example.com"
+    },
+    "createdAt": "2025-03-20T13:05:25Z"
+  },
+  {
+    "id": 154,
+    "name": "Wayne Foundation 63",
+    "status": "suspended",
+    "memberCount": 355,
+    "owner": {
+      "email": "hq@waynefoundat.example"
+    },
+    "createdAt": "2020-03-19T02:52:24Z"
+  },
+  {
+    "id": 155,
+    "name": "Café Zürich ☕ 64",
+    "status": "Inactive",
+    "memberCount": 54,
+    "owner": {
+      "email": "hq@cafezurich64.example.org"
+    },
+    "createdAt": "2020-11-29T04:13:09Z"
+  },
+  {
+    "id": 156,
+    "name": "Nakatomi Trading 65",
+    "status": " active ",
+    "memberCount": 86,
+    "createdAt": "2019-06-18T01:01:14Z"
+  },
+  {
+    "id": 157,
+    "name": "Ñandú Cooperativa 66",
+    "status": "Inactive",
+    "memberCount": 64,
+    "createdAt": 1658236596199
+  },
+  {
+    "id": 158,
+    "name": "Müller & Söhne GmbH",
+    "status": "Inactive",
+    "memberCount": "n/a",
+    "owner": {
+      "email": "info@mullersohneg.example.com"
+    },
+    "createdAt": "2025-08-17"
+  },
+  {
+    "id": 159,
+    "name": "Virtucon 68",
+    "status": "active",
+    "memberCount": "n/a",
+    "owner": {
+      "email": "owner@virtucon68.example.org"
+    },
+    "createdAt": "2020-07-11"
+  },
+  {
+    "id": 160,
+    "name": "Stark Fabrication Ltd",
+    "status": "active",
+    "memberCount": 303,
+    "owner": {
+      "email": "ops@starkfabrica.example.com"
+    },
+    "createdAt": "not a date"
+  },
+  {
+    "id": 161,
+    "name": "Café Zürich ☕",
+    "status": "active",
+    "memberCount": 339,
+    "owner": {
+      "email": "hq@cafezurich.example.org"
+    },
+    "createdAt": "2023-07-25T10:42:25Z"
+  },
+  {
+    "id": 162,
+    "name": "",
+    "status": "active",
+    "memberCount": 424,
+    "owner": {
+      "email": "admin@org.example.org"
+    },
+    "createdAt": "2021-04-30T08:50:58Z"
+  },
+  {
+    "id": 163,
+    "name": "Dunder Paper",
+    "status": "suspended",
+    "memberCount": null,
+    "owner": {
+      "email": "ops@dunderpaper.example.com"
+    },
+    "createdAt": "2021-02-21T03:39:27Z"
+  },
+  {
+    "id": 164,
+    "name": "GRINGOTTS FINANCE",
+    "status": "active",
+    "memberCount": 318,
+    "owner": {
+      "email": "ops@gringottsfin.example.com"
+    },
+    "createdAt": "2019-01-08T13:42:39Z"
+  },
+  {
+    "id": 165,
+    "name": "",
+    "status": "",
+    "memberCount": 96,
+    "owner": {
+      "email": "info@org.example.org"
+    },
+    "createdAt": "2022-08-17T14:24:39Z"
+  },
+  {
+    "id": 166,
+    "name": "São Paulo Têxtil Ltd",
+    "status": "active",
+    "memberCount": 453,
+    "owner": {
+      "email": "ops@saopaulotext.example"
+    },
+    "createdAt": "2022-08-22T11:58:22Z"
+  },
+  {
+    "id": 167,
+    "name": "Virtucon",
+    "status": "Active",
+    "memberCount": null,
+    "owner": {
+      "email": "hq@virtucon.example.org"
+    },
+    "createdAt": "2024-04-12T03:52:53Z"
+  },
+  {
+    "id": 168,
+    "name": "مؤسسة النور 77",
+    "status": "ACTIVE",
+    "memberCount": 2,
+    "owner": {
+      "email": "ops@77.example.org"
+    },
+    "createdAt": 1706265884158
+  },
+  {
+    "id": 169,
+    "name": "Dunder Paper 78",
+    "status": null,
+    "memberCount": "38",
+    "owner": {
+      "email": "  OPS@DUNDERPAPER7.EXAMPLE "
+    },
+    "createdAt": "2025-05-14T13:02:50Z"
+  },
+  {
+    "id": 170,
+    "name": "Oceanic Airlines 79",
+    "status": "Active",
+    "memberCount": 12.5,
+    "owner": {
+      "email": "admin@oceanicairli.example.org"
+    },
+    "createdAt": "2022-02-08T03:36:43Z"
+  },
+  {
+    "id": 171,
+    "name": "   ",
+    "status": "active",
+    "memberCount": 289,
+    "owner": {
+      "email": "owner@org.example.com"
+    },
+    "createdAt": "2024-10-20"
+  },
+  {
+    "id": 172,
+    "name": "Wonka Confectionery",
+    "status": "Active",
+    "memberCount": 273,
+    "owner": {
+      "email": "@example.com"
+    },
+    "createdAt": "2024-04-03T20:16:54Z"
+  },
+  {
+    "id": 173,
+    "name": "Rocket Start 🚀 Ltd",
+    "status": "actve",
+    "memberCount": null,
+    "owner": {
+      "email": "owner@rocketstartl.example.com"
+    },
+    "createdAt": "2023-10-31T12:44:06Z"
+  },
+  {
+    "id": 174,
+    "name": "Prestige Worldwide",
+    "status": "Active",
+    "memberCount": 401,
+    "owner": {
+      "email": "hq@prestigeworl.example"
+    },
+    "createdAt": "2020-01-06T06:43:29Z"
+  },
+  {
+    "id": 175,
+    "name": "Wonka Confectionery",
+    "status": "inactive",
+    "memberCount": null,
+    "owner": {
+      "email": "ops@wonkaconfect.example.com"
+    },
+    "createdAt": "2021-08-06T09:51:15Z"
+  },
+  {
+    "id": 176,
+    "name": "Acme Logistics 85",
+    "status": "active",
+    "memberCount": 483,
+    "owner": {
+      "email": "owner@acmelogistic.example.com"
+    },
+    "createdAt": "2024-10-30T23:06:57Z"
+  },
+  {
+    "id": 177,
+    "name": "Wonka Confectionery 86",
+    "status": "Inactive",
+    "memberCount": 439,
+    "owner": {
+      "email": "owner@wonkaconfect.example"
+    },
+    "createdAt": "2021-01-03T08:41:42Z"
+  },
+  {
+    "id": 178,
+    "name": null,
+    "status": null,
+    "memberCount": 256,
+    "owner": {
+      "email": "admin@org.example"
+    },
+    "createdAt": "2023-08-25T10:05:35Z"
+  },
+  {
+    "id": 179,
+    "name": "TYRELL SYSTEMS",
+    "status": "active",
+    "memberCount": 465,
+    "owner": {
+      "email": "ops@tyrellsystem.example.com"
+    },
+    "createdAt": "2022-03-12T17:32:33Z"
+  },
+  {
+    "id": 180,
+    "name": "Cyberdyne Robotics",
+    "status": "active",
+    "memberCount": 282,
+    "owner": {
+      "email": "admin@cyberdynerob.example"
+    },
+    "createdAt": "2020-08-28T02:05:43Z"
+  },
+  {
+    "id": 181,
+    "name": "חברת אור",
+    "status": "suspnded",
+    "memberCount": 422,
+    "owner": {
+      "email": "hq@org.example.com"
+    },
+    "createdAt": "2023-07-07T06:05:57Z"
+  },
+  {
+    "id": 115,
+    "name": "Rocket Start 🚀",
+    "status": "ACTIVE",
+    "memberCount": 265,
+    "owner": {
+      "email": "ops@rocketstart.example.org"
+    },
+    "createdAt": "2022-11-20T19:15:50Z"
+  },
+  {
+    "id": 182,
+    "name": "Umbrella Health 92",
+    "status": "active",
+    "memberCount": 63,
+    "owner": {
+      "email": "info@umbrellaheal.example"
+    },
+    "createdAt": "2022-11-19T07:53:28Z"
+  },
+  {
+    "id": 183,
+    "name": "",
+    "status": "ACTIVE",
+    "memberCount": 12.5,
+    "owner": {
+      "email": "info@org.example.com"
+    },
+    "createdAt": "2023-07-07T09:36:25Z"
+  },
+  {
+    "id": 184,
+    "name": null,
+    "status": null,
+    "memberCount": null,
+    "owner": {
+      "email": "hq@org.example"
+    },
+    "createdAt": "2022-05-28T10:45:57Z"
+  },
+  {
+    "id": 185,
+    "name": "Müller & Söhne GmbH",
+    "status": "SUSPENDED",
+    "memberCount": 417,
+    "owner": {
+      "email": "hq@mullersohneg.example.com"
+    },
+    "createdAt": "2019-06-25T04:55:36Z"
+  },
+  {
+    "id": 186,
+    "name": "Stark Fabrication",
+    "status": "active",
+    "memberCount": 303,
+    "owner": {
+      "email": "admin@starkfabrica.example.com"
+    },
+    "createdAt": "2022-04-06T05:01:14Z"
+  },
+  {
+    "id": 187,
+    "name": "Société Générale des Eaux 97",
+    "status": "",
+    "memberCount": 491,
+    "owner": {
+      "email": "hq@societegener.example"
+    },
+    "createdAt": "2023-08-20T20:08:43Z"
+  },
+  {
+    "id": 188,
+    "name": "Café Zürich ☕",
+    "status": "inactive",
+    "memberCount": 136,
+    "owner": {
+      "email": "owner@cafezurich.example"
+    },
+    "createdAt": "2019-01-22T15:02:49Z"
+  },
+  {
+    "id": 189,
+    "name": "Wayne Foundation 99",
+    "status": "inactive",
+    "memberCount": 25,
+    "owner": {
+      "email": "admin@waynefoundat.example.com"
+    },
+    "createdAt": "2023-01-28T17:33:35Z"
+  },
+  {
+    "id": 190,
+    "name": "Ñandú Cooperativa 100",
+    "status": "active",
+    "memberCount": 356,
+    "createdAt": "2021-05-10T23:03:38Z"
+  },
+  {
+    "id": 191,
+    "name": "Gringotts Finance 101",
+    "status": null,
+    "memberCount": 27,
+    "owner": {
+      "email": "ops@gringottsfin.example"
+    },
+    "createdAt": "2023-12-17T02:11:49Z"
+  },
+  {
+    "id": 192,
+    "name": "חברת אור 102",
+    "status": "SUSPENDED",
+    "memberCount": 426,
+    "owner": {
+      "email": "owner@102.example"
+    },
+    "createdAt": "2021-03-12T09:25:02Z"
+  },
+  {
+    "id": 161,
+    "name": "חברת אור 103",
+    "status": "SUSPENDED",
+    "memberCount": "260",
+    "owner": {
+      "email": "admin@103.example.org"
+    },
+    "createdAt": "2023-07-17T12:18:37Z"
+  },
+  {
+    "id": 193,
+    "name": "Pied Piper Data 104",
+    "status": "Active",
+    "memberCount": "n/a",
+    "owner": {
+      "email": "ops@piedpiperdat.example.org"
+    },
+    "createdAt": "2022-05-25T01:09:28Z"
+  },
+  {
+    "id": 194,
+    "name": "Rocket Start 🚀",
+    "status": "active",
+    "memberCount": 313,
+    "owner": {
+      "email": "ops@rocketstart.example.com"
+    },
+    "createdAt": "2021-12-14"
+  },
+  {
+    "id": 195,
+    "name": "   ",
+    "status": "active",
+    "memberCount": 176,
+    "owner": {
+      "email": "@example.com"
+    },
+    "createdAt": "2020-08-09T16:47:17Z"
+  },
+  {
+    "id": 196,
+    "name": "   ",
+    "status": "active",
+    "memberCount": 462,
+    "owner": {
+      "email": "owner@org.example.org"
+    },
+    "createdAt": "2021-08-24T00:18:53Z"
+  },
+  {
+    "id": 197,
+    "name": "Kokusai Denki 株式会社 Ltd",
+    "status": " active ",
+    "memberCount": 365,
+    "owner": {
+      "email": "info@kokusaidenki.example"
+    },
+    "createdAt": "2019-01-13"
+  },
+  {
+    "id": 198,
+    "name": "Blue Sun Retail",
+    "status": "inactive",
+    "memberCount": 250,
+    "owner": {
+      "email": "info@bluesunretai.example.com"
+    },
+    "createdAt": "2020-03-06T13:21:27Z"
+  },
+  {
+    "id": 199,
+    "name": "Blue Sun Retail",
+    "status": "actve",
+    "memberCount": 233,
+    "owner": {
+      "email": "admin@bluesunretai.example"
+    },
+    "createdAt": "2022-02-14T17:50:16Z"
+  },
+  {
+    "id": 200,
+    "name": "Oscorp Biotech",
+    "status": "active",
+    "memberCount": -1,
+    "owner": {
+      "email": "info@oscorpbiotec.example.com"
+    },
+    "createdAt": "2019-12-22T11:00:51Z"
+  },
+  {
+    "id": 201,
+    "name": "MASSIVE DYNAMIC",
+    "status": "Inactive",
+    "memberCount": "78",
+    "owner": {
+      "email": "owner@massivedynam.example.com"
+    },
+    "createdAt": "2023-02-27T20:07:11Z"
+  },
+  {
+    "id": 202,
+    "name": "Ñandú Cooperativa",
+    "status": "actve",
+    "memberCount": 478,
+    "owner": {
+      "email": "  OPS@NANDUCOOPERA.EXAMPLE "
+    },
+    "createdAt": "2019-07-15T06:06:30Z"
+  },
+  {
+    "id": 203,
+    "name": "Müller & Söhne GmbH 114",
+    "status": "active",
+    "memberCount": -1,
+    "createdAt": 1733716202999
+  },
+  {
+    "id": 204,
+    "name": "Oceanic Airlines 115",
+    "status": "actve",
+    "memberCount": 219,
+    "createdAt": "2021-04-30T03:41:10Z"
+  },
+  {
+    "id": 205,
+    "name": "Black Mesa Research",
+    "status": "active",
+    "memberCount": 38,
+    "owner": {
+      "email": "owner@blackmesares.example.org"
+    },
+    "createdAt": "2023-06-24T07:26:32Z"
+  },
+  {
+    "id": 206,
+    "name": "Stark Fabrication 117",
+    "status": " active ",
+    "memberCount": 335,
+    "createdAt": "2025-08-30T16:35:51Z"
+  },
+  {
+    "id": 207,
+    "name": "Acme Logistics 118",
+    "status": "active",
+    "memberCount": 308,
+    "owner": {
+      "email": "hq@acmelogistic.example.com"
+    },
+    "createdAt": "2020-11-06T11:19:22Z"
+  },
+  {
+    "id": 208,
+    "name": "Oceanic Airlines",
+    "status": "inactive",
+    "memberCount": 194,
+    "owner": {
+      "email": "ops@oceanicairli.example.com"
+    },
+    "createdAt": "2020-10-29T05:51:41Z"
+  },
+  {
+    "id": 209,
+    "name": "Virtucon Ltd",
+    "status": "Inactive",
+    "memberCount": 380,
+    "owner": {
+      "email": "info@virtuconltd.example.org"
+    },
+    "createdAt": "2022-07-18T16:24:59Z"
+  },
+  {
+    "id": 210,
+    "name": "Oscorp Biotech",
+    "status": "",
+    "memberCount": 168,
+    "owner": {
+      "email": "ops@oscorpbiotec.example.com"
+    },
+    "createdAt": "2025-04-19T11:25:57Z"
+  },
+  {
+    "id": 211,
+    "name": "Dunder Paper 122",
+    "status": "ACTIVE",
+    "memberCount": -1,
+    "owner": {
+      "email": "admin@dunderpaper1.example.org"
+    },
+    "createdAt": "2024-05-02T18:24:30Z"
+  },
+  {
+    "id": 212,
+    "name": "Oscorp Biotech",
+    "status": " active ",
+    "memberCount": 238,
+    "owner": {
+      "email": "hq@oscorpbiotec.example"
+    },
+    "createdAt": "2020-06-10T09:10:27Z"
+  },
+  {
+    "id": 213,
+    "name": "مؤسسة النور",
+    "status": "SUSPENDED",
+    "memberCount": 395,
+    "owner": {
+      "email": "owner@org.example"
+    },
+    "createdAt": "2025-08-08T10:42:30Z"
+  },
+  {
+    "id": 214,
+    "name": "Umbrella Health 125",
+    "status": "",
+    "memberCount": "214",
+    "owner": {
+      "email": "owner@umbrellaheal.example"
+    },
+    "createdAt": 1732214357272
+  },
+  {
+    "id": 215,
+    "name": "Nakatomi Trading 126",
+    "status": "SUSPENDED",
+    "memberCount": 16,
+    "owner": {
+      "email": "admin@nakatomitrad.example"
+    },
+    "createdAt": "2020-10-23T19:13:15Z"
+  },
+  {
+    "id": 216,
+    "name": "חברת אור 127",
+    "status": "suspnded",
+    "memberCount": 310,
+    "owner": {
+      "email": "hq@127.example.org"
+    },
+    "createdAt": "2024-01-29T02:56:57Z"
+  },
+  {
+    "id": 217,
+    "name": "Oscorp Biotech",
+    "status": "active",
+    "memberCount": 12.5,
+    "owner": {
+      "email": "hq@oscorpbiotec.example.org"
+    },
+    "createdAt": 1762827378339
+  },
+  {
+    "id": 218,
+    "name": "مؤسسة النور",
+    "status": "Inactive",
+    "memberCount": "218",
+    "owner": {
+      "email": "admin@org.example.com"
+    },
+    "createdAt": "2022-04-21T15:46:39Z"
+  },
+  {
+    "id": 219,
+    "name": "São Paulo Têxtil 130",
+    "status": "active",
+    "memberCount": null,
+    "owner": {
+      "email": "@example.com"
+    },
+    "createdAt": "2021-06-14T16:50:56Z"
+  },
+  {
+    "id": 220,
+    "name": "Café Zürich ☕ 131",
+    "status": "ACTIVE",
+    "memberCount": 460,
+    "owner": {
+      "email": "admin@cafezurich13.example"
+    },
+    "createdAt": "2023-07-30"
+  },
+  {
+    "id": 221,
+    "name": "   ",
+    "status": "active",
+    "memberCount": "n/a",
+    "owner": {
+      "email": "owner@org.example.org"
+    },
+    "createdAt": 1608655822547
+  },
+  {
+    "id": 222,
+    "name": null,
+    "status": "active",
+    "memberCount": 456,
+    "owner": {
+      "email": "info@org.example.com"
+    },
+    "createdAt": 1748412275143
+  },
+  {
+    "id": 223,
+    "name": "  Cyberdyne Robotics  ",
+    "status": "Active",
+    "memberCount": 296,
+    "owner": {
+      "email": "owner@cyberdynerob.example.com"
+    },
+    "createdAt": "2025-04-07T04:59:13Z"
+  },
+  {
+    "id": 224,
+    "name": "Ñandú Cooperativa",
+    "status": " active ",
+    "memberCount": 142,
+    "owner": {
+      "email": "admin@nanducoopera.example.com"
+    },
+    "createdAt": "2019-09-24T06:43:08Z"
+  },
+  {
+    "id": 225,
+    "name": "Müller & Söhne GmbH",
+    "status": null,
+    "memberCount": 110,
+    "owner": {
+      "email": "info@mullersohneg.example"
+    },
+    "createdAt": "2021-01-06T10:58:21Z"
+  }
+]
