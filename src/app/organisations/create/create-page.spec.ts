@@ -74,6 +74,18 @@ describe('CreatePage', () => {
     expect(create).not.toHaveBeenCalled();
   });
 
+  it('uses the latest value when the user presses Enter without leaving the field', async () => {
+    create.mockResolvedValue({});
+    await type('name', 'Brand New Org');
+    const select = el.querySelector<HTMLSelectElement>(`#${FIELD_IDS.status}`)!;
+    select.selectedIndex = 1;
+    select.dispatchEvent(new Event('change'));
+    await type('ownerEmail', 'ops@new.example', false); // no blur
+    await submit();
+    await vi.waitFor(() => expect(create).toHaveBeenCalled());
+    expect(errorText('ownerEmail')).toBeNull();
+  });
+
   it('rejects negative and fractional member counts', async () => {
     await type('memberCount', '-1');
     expect(errorText('memberCount')).toBe('errors.memberCount.min');

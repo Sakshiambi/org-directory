@@ -68,6 +68,7 @@
 
   /* Layout */
   --layout-max-width: 80rem;
+  --table-min-width: 60rem;
   --column-min: 12rem;
   --column-name-max: 24rem;
   --column-owner-max: 16rem;

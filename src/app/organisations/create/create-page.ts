@@ -10,7 +10,6 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../i18n/translate.pipe';
@@ -54,42 +53,37 @@ export class CreatePage {
   /** Names the server rejected as duplicates that we had not loaded yet. */
   private readonly serverRejectedNames = new Set<string>();
 
-  /**
-   * updateOn: 'blur' means values, validity and therefore error messages
-   * change when the user leaves a field, not on every keystroke (FR3).
-   */
-  protected readonly form = this.fb.group(
-    {
-      name: this.fb.control('', [
-        requiredTrimmed,
-        trimmedLength(NAME_MIN, NAME_MAX),
-        uniqueName((name) => this.store.isNameTaken(name) || this.serverRejectedNames.has(uniquenessKey(name))),
-      ]),
-      status: this.fb.control<KnownStatus | null>(null, Validators.required),
-      ownerEmail: this.fb.control('', [requiredTrimmed, email]),
-      memberCount: this.fb.control<number | null>(null, [Validators.min(0), integer]),
-    },
-    { updateOn: 'blur' },
-  );
+  protected readonly form = this.fb.group({
+    name: this.fb.control('', [
+      requiredTrimmed,
+      trimmedLength(NAME_MIN, NAME_MAX),
+      uniqueName((name) => this.store.isNameTaken(name) || this.serverRejectedNames.has(uniquenessKey(name))),
+    ]),
+    status: this.fb.control<KnownStatus | null>(null, Validators.required),
+    ownerEmail: this.fb.control('', [requiredTrimmed, email]),
+    memberCount: this.fb.control<number | null>(null, [Validators.min(0), integer]),
+  });
 
   protected readonly submitted = signal(false);
   protected readonly saving = signal(false);
-  protected readonly serverError = signal(false);
+  /** Translation key of a save failure that is not tied to a field, or null. */
+  protected readonly serverError = signal<string | null>(null);
 
-  /** Bridges reactive-form events into signals so the computeds below react to them. */
-  private readonly formEvent = toSignal(this.form.events);
-  private readonly errorsVersion = signal(0);
+  /**
+   * FR3: errors appear when the user leaves a field, not on every keystroke.
+   * Values still update per keystroke (default updateOn: 'change'); what is
+   * delayed is *showing* the errors: a field's errors are copied here on blur
+   * and on submit. (updateOn: 'blur' was rejected: Angular does not flush
+   * blur-pending values on submit, so pressing Enter in a field sent the old value.)
+   */
+  private readonly shownErrors = signal<Partial<Record<FieldName, ValidationErrors>>>({});
 
-  protected readonly errors = computed<Partial<Record<FieldName, string>>>(() => {
-    this.formEvent();
-    this.errorsVersion();
-    const submitted = this.submitted();
+  protected readonly errors = computed(() => {
+    const shown = this.shownErrors();
     const result: Partial<Record<FieldName, string>> = {};
     for (const field of FIELDS) {
-      const control = this.form.controls[field];
-      if (control.errors && (control.touched || submitted)) {
-        result[field] = this.messageFor(field, control.errors);
-      }
+      const errors = shown[field];
+      if (errors) result[field] = this.messageFor(field, errors);
     }
     return result;
   });
@@ -110,8 +104,9 @@ export class CreatePage {
   protected async submit(): Promise<void> {
     if (this.saving()) return;
     this.submitted.set(true);
-    this.serverError.set(false);
+    this.serverError.set(null);
     this.form.markAllAsTouched();
+    this.revealErrors(FIELDS);
 
     if (this.form.invalid) {
       this.focusSummary();
@@ -132,14 +127,20 @@ export class CreatePage {
       if (error instanceof HttpErrorResponse && error.status === 409) {
         this.serverRejectedNames.add(uniquenessKey(value.name));
         this.form.controls.name.updateValueAndValidity();
-        this.errorsVersion.update((v) => v + 1);
+        this.revealErrors(['name']);
         this.focusSummary();
       } else {
-        this.serverError.set(true);
+        this.serverError.set(
+          error instanceof HttpErrorResponse && error.status === 429 ? 'create.rateLimited' : 'create.serverError',
+        );
       }
     } finally {
       this.saving.set(false);
     }
+  }
+
+  protected onBlur(field: FieldName): void {
+    this.revealErrors([field]);
   }
 
   protected focusField(id: string): void {
@@ -149,6 +150,18 @@ export class CreatePage {
   protected describedBy(field: FieldName, hasHint: boolean): string | null {
     const ids = [hasHint ? `${FIELD_IDS[field]}-hint` : null, this.errors()[field] ? `${FIELD_IDS[field]}-error` : null];
     return ids.filter(Boolean).join(' ') || null;
+  }
+
+  private revealErrors(fields: readonly FieldName[]): void {
+    this.shownErrors.update((current) => {
+      const next = { ...current };
+      for (const field of fields) {
+        const errors = this.form.controls[field].errors;
+        if (errors) next[field] = errors;
+        else delete next[field];
+      }
+      return next;
+    });
   }
 
   private focusSummary(): void {

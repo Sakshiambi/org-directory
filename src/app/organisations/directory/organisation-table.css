@@ -7,6 +7,8 @@
 
 .table {
   inline-size: 100%;
+  /* Below this the region scrolls sideways instead of crushing columns into one-letter lines. */
+  min-inline-size: var(--table-min-width);
   border-collapse: collapse;
   font-size: var(--font-size-sm);
 }
@@ -60,6 +62,7 @@ tbody th {
 }
 
 .col-owner {
+  min-inline-size: var(--column-min);
   max-inline-size: var(--column-owner-max);
   overflow-wrap: anywhere;
 }

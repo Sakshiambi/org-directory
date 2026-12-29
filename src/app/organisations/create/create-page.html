@@ -16,9 +16,9 @@
   </div>
 }
 
-@if (serverError()) {
+@if (serverError(); as messageKey) {
   <div class="notice notice--danger form-notice" role="alert">
-    <p class="notice__body">{{ 'create.serverError' | t }}</p>
+    <p class="notice__body">{{ messageKey | t }}</p>
   </div>
 }
 
@@ -34,6 +34,7 @@
       autocomplete="organization"
       dir="auto"
       formControlName="name"
+      (blur)="onBlur('name')"
       [id]="ids.name"
       aria-required="true"
       [attr.aria-invalid]="errors().name ? true : null"
@@ -54,6 +55,7 @@
     <select
       class="input"
       formControlName="status"
+      (blur)="onBlur('status')"
       [id]="ids.status"
       aria-required="true"
       [attr.aria-invalid]="errors().status ? true : null"
@@ -79,6 +81,7 @@
       autocomplete="email"
       dir="ltr"
       formControlName="ownerEmail"
+      (blur)="onBlur('ownerEmail')"
       [id]="ids.ownerEmail"
       aria-required="true"
       [attr.aria-invalid]="errors().ownerEmail ? true : null"
@@ -99,6 +102,7 @@
       min="0"
       step="1"
       formControlName="memberCount"
+      (blur)="onBlur('memberCount')"
       [id]="ids.memberCount"
       [attr.aria-invalid]="errors().memberCount ? true : null"
       [attr.aria-describedby]="describedBy('memberCount', true)"

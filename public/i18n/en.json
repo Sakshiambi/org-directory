@@ -115,6 +115,7 @@
       "other": "There are {count} problems with this form"
     },
     "serverError": "We couldn't save the organisation. Your details are still here. Please try again.",
+    "rateLimited": "The service is busy right now. Your details are still here. Please try again in a minute.",
     "duplicateNotLoaded": "Note: not every organisation has loaded yet, so the name will be checked again when you save."
   },
   "errors": {

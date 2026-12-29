@@ -51,10 +51,11 @@ export class MockOrganisationsBackend {
   handle(req: HttpRequest<unknown>, next: HttpHandlerFn): Observable<HttpEvent<unknown>> {
     const fixture$ = this.loadFixture(next);
     if (req.method === 'GET') {
-      return this.respond((records) => this.list(req, records), fixture$, true);
+      return this.respond((records) => this.list(req, records), fixture$, { listCall: true });
     }
     if (req.method === 'POST') {
-      return this.respond((records) => this.create(req.body, records), fixture$, false);
+      // Assumption (DECISIONS.md): the 5/min limit and the random failures apply to the list call only.
+      return this.respond((records) => this.create(req.body, records), fixture$, { listCall: false });
     }
     return throwError(() => new HttpErrorResponse({ status: 405, url: req.url }));
   }
@@ -62,10 +63,10 @@ export class MockOrganisationsBackend {
   private respond(
     handler: (records: readonly unknown[]) => HttpResponse<unknown>,
     fixture$: Observable<unknown[]>,
-    canFail: boolean,
+    { listCall }: { listCall: boolean },
   ): Observable<HttpEvent<unknown>> {
     return defer(() => {
-      const limited = this.checkRateLimit();
+      const limited = listCall ? this.checkRateLimit() : null;
       const { min, max } = this.config.latencyMs;
       const latency = min + this.config.random() * (max - min);
       return fixture$.pipe(
@@ -78,7 +79,7 @@ export class MockOrganisationsBackend {
               headers: new HttpHeaders({ 'Retry-After': String(Math.ceil(limited / 1000)) }),
             });
           }
-          if (canFail && this.config.random() < this.config.listFailureRate) {
+          if (listCall && this.config.random() < this.config.listFailureRate) {
             throw new HttpErrorResponse({ status: 503, statusText: 'Service Unavailable' });
           }
           return handler([...records, ...this.created]);
