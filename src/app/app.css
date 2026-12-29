@@ -1,0 +1,32 @@
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-2);
+  inset-block-start: var(--space-2);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.header {
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-brand);
+}
+
+.header__title {
+  color: var(--color-brand-contrast);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.main {
+  max-inline-size: var(--layout-max-width);
+  margin-inline: auto;
+  padding: var(--space-5);
+}
+
+.main:focus {
+  outline: none;
+}

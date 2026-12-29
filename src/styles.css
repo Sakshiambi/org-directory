@@ -1,1 +1,162 @@
-/* You can add global styles to this file, and also import other style files */
+@import './styles/tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-family-base);
+  font-size: 100%;
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background: var(--color-surface-alt);
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--line-height-tight);
+  margin: 0;
+}
+
+a {
+  color: var(--color-brand);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Shared building blocks used by several components. */
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-brand);
+  border-radius: var(--radius-sm);
+  background: var(--color-brand);
+  color: var(--color-brand-contrast);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-brand-strong);
+  border-color: var(--color-brand-strong);
+}
+
+.button--secondary {
+  background: var(--color-surface);
+  color: var(--color-brand);
+}
+
+.button--secondary:hover {
+  background: var(--color-brand-subtle);
+}
+
+.button--link {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-brand);
+  padding-inline: var(--space-1);
+  text-decoration: underline;
+}
+
+.button--link:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-brand-strong);
+}
+
+.input {
+  inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+  border-width: var(--border-width-thick);
+}
+
+.label {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+  margin-block-end: var(--space-1);
+}
+
+.hint {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin-block-end: var(--space-1);
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-inline-start-width: var(--border-width-thick);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.notice--info {
+  border-color: var(--color-brand);
+  background: var(--color-info-surface);
+}
+
+.notice--warning {
+  border-color: var(--color-warning);
+  background: var(--color-warning-surface);
+}
+
+.notice--danger {
+  border-color: var(--color-danger);
+  background: var(--color-danger-surface);
+}
+
+.notice--success {
+  border-color: var(--color-success);
+  background: var(--color-success-surface);
+}
+
+.notice__body {
+  flex: 1 1 20rem;
+  margin: 0;
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-style: italic;
+}

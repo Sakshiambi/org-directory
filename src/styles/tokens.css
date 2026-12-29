@@ -1,0 +1,75 @@
+/*
+ * Design tokens. The only place in the app where raw colour, spacing, size or
+ * type values may appear. Change --color-brand here to rebrand: the hover and
+ * tint variants are derived from it.
+ */
+:root {
+  /* Brand */
+  --color-brand: #1f5fbf;
+  --color-brand-strong: color-mix(in srgb, var(--color-brand) 78%, black);
+  --color-brand-contrast: #ffffff;
+  --color-brand-subtle: color-mix(in srgb, var(--color-brand) 10%, white);
+
+  /* Neutrals */
+  --color-text: #1b1f24;
+  --color-text-muted: #59636e;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f5f7f9;
+  --color-surface-sunken: #e9edf1;
+  --color-border: #d0d7de;
+  --color-border-strong: #8c959f;
+
+  /* Feedback */
+  --color-danger: #b42318;
+  --color-danger-surface: #fdecea;
+  --color-warning: #8a5a00;
+  --color-warning-surface: #fff4d6;
+  --color-success: #1a7f37;
+  --color-success-surface: #e6f4ea;
+  --color-info-surface: var(--color-brand-subtle);
+
+  /* Status dots (always paired with a text label, see DECISIONS.md) */
+  --color-status-active: #1a7f37;
+  --color-status-inactive: #6e7781;
+  --color-status-suspended: #b42318;
+  --color-status-unknown: #8a5a00;
+
+  /* Focus */
+  --color-focus: #f2a900;
+  --focus-ring: 0 0 0 var(--border-width-thick) var(--color-focus);
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Type */
+  --font-family-base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --line-height-tight: 1.25;
+  --line-height-base: 1.5;
+
+  /* Shape */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-pill: 999rem;
+  --border-width: 1px;
+  --border-width-thick: 3px;
+  --dot-size: 0.625rem;
+
+  /* Layout */
+  --layout-max-width: 80rem;
+  --column-name-max: 24rem;
+  --column-owner-max: 16rem;
+  --form-max-width: 36rem;
+  --skeleton-line-height: 1rem;
+}

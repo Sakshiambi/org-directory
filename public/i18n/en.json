@@ -1,0 +1,143 @@
+{
+  "app": {
+    "title": "Organisation Directory",
+    "skipToContent": "Skip to main content"
+  },
+  "directory": {
+    "heading": "Organisations",
+    "addButton": "Add organisation",
+    "filtersLabel": "Search and filter",
+    "search": {
+      "label": "Search by name",
+      "hint": "Matches any part of the name. Case and accents are ignored."
+    },
+    "statusFilter": {
+      "label": "Status",
+      "all": "All statuses"
+    },
+    "clearFilters": "Clear filters",
+    "resultCount": {
+      "one": "Showing {count} organisation",
+      "other": "Showing {count} organisations"
+    },
+    "created": "“{name}” was added.",
+    "dismiss": "Dismiss"
+  },
+  "table": {
+    "caption": "Organisations, sorted by {column}, {direction}",
+    "regionLabel": "Organisations table (scrolls horizontally on small screens)",
+    "columns": {
+      "name": "Name",
+      "status": "Status",
+      "members": "Members",
+      "owner": "Owner",
+      "created": "Created",
+      "issues": "Data quality"
+    },
+    "sortBy": "Sort by {column}",
+    "ascending": "ascending",
+    "descending": "descending",
+    "unnamed": "Unnamed organisation",
+    "noOwner": "No owner",
+    "notRecorded": "Not recorded",
+    "noValidDate": "No valid date",
+    "id": "ID {id}",
+    "noId": "No ID",
+    "clean": "OK"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "suspended": "Suspended",
+    "unknown": "Unknown",
+    "unknownWithRaw": "Unknown (“{raw}”)"
+  },
+  "issues": {
+    "summary": {
+      "one": "{count} issue",
+      "other": "{count} issues"
+    },
+    "invalidId": "The record has no valid ID.",
+    "duplicateId": "Another record has the same ID.",
+    "missingName": "Name is empty.",
+    "unknownStatus": "Status is missing or not recognised.",
+    "invalidMemberCount": "Member count is not a valid number.",
+    "missingOwner": "No owner email.",
+    "invalidOwnerEmail": "Owner email is not valid.",
+    "invalidCreatedAt": "Created date is missing or not a valid date."
+  },
+  "load": {
+    "loading": "Loading organisations…",
+    "progress": "Loaded {loaded} of {total} organisations.",
+    "waiting": {
+      "one": "The API allows 5 requests a minute. Loading the next batch in {count} second.",
+      "other": "The API allows 5 requests a minute. Loading the next batch in {count} seconds."
+    },
+    "fetching": "Loading the next batch…",
+    "partialNote": "Search, filters and sorting apply to the organisations loaded so far.",
+    "complete": "All {total} organisations loaded.",
+    "errorTitle": "We couldn't load the organisations",
+    "errorBody": "The service didn't respond. This happens now and then. Trying again usually works.",
+    "retry": "Try again",
+    "partialErrorTitle": "Some organisations are missing",
+    "partialErrorBody": {
+      "one": "{count} organisation couldn't be loaded. The list below is incomplete.",
+      "other": "{count} organisations couldn't be loaded. The list below is incomplete."
+    },
+    "retryRemaining": "Load the rest"
+  },
+  "empty": {
+    "noneTitle": "No organisations yet",
+    "noneBody": "Add the first organisation to get started.",
+    "noMatchesTitle": "No organisations match your search",
+    "noMatchesBody": "Try a different name or status, or clear the filters.",
+    "noMatchesPartial": "Some organisations are still loading, so a match may appear soon."
+  },
+  "create": {
+    "heading": "Add organisation",
+    "back": "Back to organisations",
+    "requiredNote": "Fields marked * are required.",
+    "fields": {
+      "name": "Organisation name",
+      "nameHint": "3 to 80 characters. Must be unique.",
+      "status": "Status",
+      "statusPlaceholder": "Choose a status",
+      "ownerEmail": "Owner email",
+      "memberCount": "Member count",
+      "memberCountHint": "Optional. 0 or more."
+    },
+    "required": "required",
+    "submit": "Save organisation",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "summaryTitle": {
+      "one": "There is {count} problem with this form",
+      "other": "There are {count} problems with this form"
+    },
+    "serverError": "We couldn't save the organisation. Your details are still here. Please try again.",
+    "duplicateNotLoaded": "Note: not every organisation has loaded yet, so the name will be checked again when you save."
+  },
+  "errors": {
+    "name": {
+      "required": "Enter an organisation name.",
+      "minlength": "Name must be at least {min} characters.",
+      "maxlength": "Name must be {max} characters or fewer.",
+      "duplicate": "An organisation with this name already exists."
+    },
+    "status": {
+      "required": "Choose a status."
+    },
+    "ownerEmail": {
+      "required": "Enter the owner's email address.",
+      "email": "Enter a valid email address, like name@example.com."
+    },
+    "memberCount": {
+      "min": "Member count can't be negative.",
+      "integer": "Member count must be a whole number."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Go to organisations"
+  }
+}
