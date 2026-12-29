@@ -79,6 +79,14 @@ export function toSearchKey(value: string): string {
     .replace(/\s+/g, ' ');
 }
 
+/**
+ * Key for the "name must be unique (case-insensitive)" rule. Stricter than
+ * search on purpose: "Café" and "Cafe" are different names, "ACME" and "acme" are not.
+ */
+export function uniquenessKey(name: string): string {
+  return name.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+}
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/;
 
