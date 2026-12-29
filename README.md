@@ -2,7 +2,8 @@
 
 A small Angular 22 screen for the ops team: find an organisation, check its status, add a new one.
 
-- Live app: _add your GitHub Pages / StackBlitz link here_
+- Live app: https://sakshiambi.github.io/org-directory/
+- Repository: https://github.com/Sakshiambi/org-directory
 - Decisions, conflict resolutions and the AI-tool declaration: [DECISIONS.md](DECISIONS.md)
 
 ## Run it
