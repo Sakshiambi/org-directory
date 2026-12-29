@@ -1,59 +1,44 @@
-# OrgDirectory
+# Organisation Directory
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+A small Angular 22 screen for the ops team: find an organisation, check its status, add a new one.
 
-## Development server
+- Live app: _add your GitHub Pages / StackBlitz link here_
+- Decisions, conflict resolutions and the AI-tool declaration: [DECISIONS.md](DECISIONS.md)
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Run it
 
 ```bash
-ng generate component component-name
+npm ci
+npm start              # http://localhost:4200
+npm run verify         # hardcoded-value check + unit tests + production build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Other scripts:
 
-```bash
-ng generate --help
-```
+| Script | What it does |
+|---|---|
+| `npm run test:ci` | Unit tests (Vitest), single run |
+| `npm run check:hardcoded` | Fails on raw colours/sizes outside `tokens.css`, visible template text, or missing translation keys |
+| `npm run generate:fixture` | Regenerates `public/data/organisations.json` (137 records, seeded, quirks kept) |
 
-## Building
+## What to look at
 
-To build the project run:
+| Path | Purpose |
+|---|---|
+| `src/app/organisations/normalise.ts` | The only place raw records are interpreted. Lossless fixes only, everything else flagged |
+| `src/app/organisations/organisations-store.ts` | Signal store. Progressive, rate-limited loading (conflict 1) |
+| `src/app/core/rate-limiter.ts` | Sliding-window limiter that mirrors the API's 5 req/min |
+| `src/app/mock-api/mock-organisations-backend.ts` | Interceptor-based fake API: latency, ~15% failures, 25 per page, 429s |
+| `src/app/organisations/directory/` | List page, URL-synced search, filter and sort, table |
+| `src/app/organisations/status-badge/` | Dot + text label (conflict 2) |
+| `src/app/organisations/create/` | Typed reactive form, errors on blur, error summary |
+| `src/app/i18n/` + `public/i18n/en.json` | Translation service and pipe. Every visible string is in the JSON |
+| `src/styles/tokens.css` | Design tokens. Change `--color-brand` to rebrand |
 
-```bash
-ng build
-```
+## Stack
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Angular 22: standalone components, signals, `@if`/`@for`/`@switch`, `inject()`, typed non-nullable reactive forms, strict TypeScript and strict templates, zoneless.
 
-## Running unit tests
+## Deploying
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+`.github/workflows/ci-and-pages.yml` runs the checks and tests, builds with the right `--base-href`, and deploys `main` to GitHub Pages. Enable it once in the repo under **Settings → Pages → Source: GitHub Actions**. Hash routing means no server rewrites are needed. `dist/org-directory/browser` can also be dropped onto Netlify or Vercel as-is.
